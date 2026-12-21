@@ -1,0 +1,31 @@
+id,type,MIDI channel (1-based),CC or note number,range or pulse,label
+ch1.volume,CC,1,7,0-127,VOLUME
+ch1.pan,CC,1,10,0-127,PAN
+ch1.reverb,CC,1,20,0-127,REVERB
+ch1.delay,CC,1,21,0-127,DELAY
+ch2.volume,CC,2,7,0-127,VOLUME
+ch2.pan,CC,2,10,0-127,PAN
+ch2.reverb,CC,2,20,0-127,REVERB
+ch2.delay,CC,2,21,0-127,DELAY
+ch3.volume,CC,3,7,0-127,VOLUME
+ch3.pan,CC,3,10,0-127,PAN
+ch3.reverb,CC,3,20,0-127,REVERB
+ch3.delay,CC,3,21,0-127,DELAY
+ch4.volume,CC,4,7,0-127,VOLUME
+ch4.pan,CC,4,10,0-127,PAN
+ch4.reverb,CC,4,20,0-127,REVERB
+ch4.delay,CC,4,21,0-127,DELAY
+master,CC,16,7,0-127,MASTER
+masterPan,CC,16,10,0-127,MASTER PAN
+crossfade,CC,16,11,0-127,CROSSFADER
+ch1.launch,Note,1,60,On 127 then Off 0,LAUNCH CLIP
+ch1.stop,Note,1,61,On 127 then Off 0,STOP CLIP
+ch2.launch,Note,2,60,On 127 then Off 0,LAUNCH CLIP
+ch2.stop,Note,2,61,On 127 then Off 0,STOP CLIP
+ch3.launch,Note,3,60,On 127 then Off 0,LAUNCH CLIP
+ch3.stop,Note,3,61,On 127 then Off 0,STOP CLIP
+ch4.launch,Note,4,60,On 127 then Off 0,LAUNCH CLIP
+ch4.stop,Note,4,61,On 127 then Off 0,STOP CLIP
+previousScene,Note,16,60,On 127 then Off 0,PREVIOUS SCENE
+nextScene,Note,16,61,On 127 then Off 0,NEXT SCENE
+launchScene,Note,16,62,On 127 then Off 0,LAUNCH SCENE
