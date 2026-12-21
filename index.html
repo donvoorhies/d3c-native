@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>d3c Native: Android USB MIDI controller for Ableton Live</title>
+<meta name="description" content="Turn an Android tablet or phone into a USB MIDI controller for Ableton Live’s Session View.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#e6e9ee;--panel:#f8f9fb;--ink:#17202e;--line:#b9c1ce;--a:#1763c6;--b:#b84a00}
+@media (prefers-color-scheme:dark){:root{--bg:#171d28;--panel:#212938;--ink:#e8edf5;--line:#3d485d;--a:#66adff;--b:#ff9a4d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Barlow,system-ui,sans-serif}
+main,footer{max-width:58rem;margin:auto;padding:0 1.25rem}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0 0 .6rem}
+h1{font-size:clamp(4rem,14vw,8rem)}
+h2{font-size:2.2rem}h3{font-size:1.5rem}
+header{padding:4rem 0 2rem}
+header p{font-size:1.3rem;max-width:36rem}
+a{color:var(--a)}
+a:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.btn{display:inline-block;padding:.7rem 1.2rem;border:2px solid var(--ink);border-radius:4px;color:var(--ink);font-weight:600;text-decoration:none;margin:0 .5rem .5rem 0}
+.btn.main{background:var(--ink);color:var(--bg)}
+figure{margin:0}img{display:block;width:100%;height:auto;border-radius:8px}figcaption{padding-top:.5rem;font-size:.95rem}
+section{padding-top:3.5rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:2rem}
+li{margin-bottom:.35rem}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:.6rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
+footer{margin-top:4rem;padding-bottom:3rem;font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>d3c Native</h1>
+  <p>The TouchOSC-free successor to the original d3c DJ controller. Turn an Android tablet or phone into a USB touchscreen controller for Ableton Live’s Session View.</p>
+  <a class="btn main" href="#downloads">Get version 3.0.1</a>
+  <a class="btn" href="https://github.com/donvoorhies/d3c-native">View on GitHub</a>
+</header>
+<figure><img src="images/four-channel.jpg" alt="Four-channel layout with knobs, faders, a master fader and a crossfader"><figcaption>4 Channel: four tracks, master fader and crossfader</figcaption></figure>
+<section>
+  <h2>Three layouts, one mapping</h2>
+  <p>Controls share MIDI addresses and values across layouts, so you learn each one once. All three can step through scenes and launch them.</p>
+  <div class="cols">
+    <figure><img src="images/two-channel.jpg" alt="Two-channel layout with faders for each track"><figcaption>2 Channel: volume, pan, reverb, delay, clip start and stop</figcaption></figure>
+    <figure><img src="images/heresy.jpg" alt="Heresy layout using rotary knobs in place of faders"><figcaption>Heresy: deliberately faderless, with rotary volume, master pan and crossfade</figcaption></figure>
+  </div>
+</section>
+<section>
+  <h2>How it works</h2>
+  <p>Your computer runs Live and handles all playback, mixing and effects. The Android device sends MIDI over a USB data cable. You don’t need TouchOSC, a network bridge, Max for Live or a custom Remote Script. Reverb and delay normally control Live’s send amounts.</p>
+  <p>It also offers connection diagnostics, raw MIDI monitoring, optional feedback from Live and an offline preview.</p>
+</section>
+<section>
+  <h2>Getting started</h2>
+  <ol>
+    <li>Extract the v3.0.1 ZIP, then build and install it using the <a href="D3C-Native-Terminal-Cookbook-v3.0.1.pdf">Terminal Cookbook</a>.</li>
+    <li>Connect the device with a USB data cable and select MIDI in Android’s USB settings.</li>
+    <li>In d3c, open USB / MIDI, refresh, select the USB peripheral and connect port 0.</li>
+    <li>In Live’s MIDI preferences, enable Remote for the input (and output, if you want feedback).</li>
+    <li>Map the controls using the <a href="https://github.com/donvoorhies/d3c-native/blob/HEAD/D3C-Native-Ableton-Mapping-v3.0.1.md">mapping guide</a>, assign tracks to crossfader A/B and save the Live Set as a template.</li>
+    <li>Check that everything responds correctly before performing.</li>
+  </ol>
+  <p>Prefer to recreate it with AI? Give the <a href="D3C-Native-DIY-Build-Prompt-v3.0.1.pdf">DIY Build Prompt</a> to a coding assistant. The result may differ from the original.</p>
+</section>
+<section>
+  <h2>Compatibility</h2>
+  <p>Tested on a Lenovo Tab M10 HD (Android 10) with Live 10.1.43 on Windows 11. The developer reported that almost all controls mapped and behaved as intended.</p>
+  <p>The app targets Android 7.0 (API 24) and newer, with USB MIDI peripheral mode required. Live 8 onwards is the design target, but Live 8, 9, 11 and 12, Android 7–9, other devices and phone ergonomics are not yet verified.</p>
+</section>
+<section id="downloads">
+  <h2>Downloads</h2>
+  <p><a class="btn main" href="d3c_v3.0.1_source.zip">Source code 3.0.1</a> <a class="btn" href="d3c_v3.0.0_source.zip">Source code 3.0.0 (historical)</a></p>
+  <ul>
+    <li>Build Prompt: <a href="D3C-Native-DIY-Build-Prompt-v3.0.1.pdf">PDF</a>, <a href="https://github.com/donvoorhies/d3c-native/blob/HEAD/D3C-Native-DIY-Build-Prompt-v3.0.1.md">Markdown</a></li>
+    <li>Terminal Cookbook: <a href="D3C-Native-Terminal-Cookbook-v3.0.1.pdf">PDF</a>, <a href="https://github.com/donvoorhies/d3c-native/blob/HEAD/D3C-Native-Terminal-Cookbook-v3.0.1.md">Markdown</a></li>
+    <li><a href="https://github.com/donvoorhies/d3c-native/blob/HEAD/D3C-Native-Ableton-Mapping-v3.0.1.md">Ableton mapping guide</a> and <a href="D3C-Native-MIDI-Map-v3.0.1.csv">MIDI address list (CSV)</a></li>
+    <li><a href="https://github.com/donvoorhies/d3c-native/blob/HEAD/D3C-Native-Validation-v3.0.1.md">Validation and remaining checks</a></li>
+  </ul>
+  <p>No ready-made APK or Live Set is included. Use your own private signing key before distributing a build.</p>
+</section>
+</main>
+<footer>
+  <p>Conceived, designed and physically validated by Don W. Voorhies. Developed with OpenAI’s ChatGPT through an iterative, human-directed process. Successor to the <a href="https://donvoorhies.github.io/d3c/">d3c v2 TouchOSC project</a>, whose original credits include Dimitri Pike.</p>
+  <p>Code: <a href="https://github.com/donvoorhies/d3c-native/blob/HEAD/LICENSE">GPL-3.0-only</a>. Documentation: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. See <a href="https://github.com/donvoorhies/d3c-native/blob/HEAD/LICENSING.md">licensing and attribution notes</a>.</p>
+  <p>Provided as is, without warranty, to the extent permitted by law. Not affiliated with or endorsed by Ableton, Hexler, Mixxx or OpenAI. Test at a safe audio level with a non-critical Live Set first.</p>
+</footer>
+</body>
+</html>
